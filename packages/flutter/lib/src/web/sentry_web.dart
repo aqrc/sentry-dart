@@ -75,21 +75,23 @@ class SentryWeb with SentryNativeSafeInvoker implements SentryNativeBinding {
 
   @override
   FutureOr<void> addBreadcrumb(Breadcrumb breadcrumb) {
-    final jsBreadcrumb = {
-      'timestamp': breadcrumb.timestamp.millisecondsSinceEpoch / 1000,
-      if (breadcrumb.message != null) 'message': breadcrumb.message,
-      if (breadcrumb.category != null) 'category': breadcrumb.category,
-      if (breadcrumb.data?.isNotEmpty ?? false)
-        'data': normalizeMap(breadcrumb.data),
-      if (breadcrumb.level != null) 'level': breadcrumb.level!.name,
-      if (breadcrumb.type != null) 'type': breadcrumb.type,
-    };
-    _binding.addBreadcrumb(jsBreadcrumb);
+    tryCatchSync('addBreadcrumb', () {
+      final jsBreadcrumb = {
+        'timestamp': breadcrumb.timestamp.millisecondsSinceEpoch / 1000,
+        if (breadcrumb.message != null) 'message': breadcrumb.message,
+        if (breadcrumb.category != null) 'category': breadcrumb.category,
+        if (breadcrumb.data?.isNotEmpty ?? false)
+          'data': normalizeMap(breadcrumb.data),
+        if (breadcrumb.level != null) 'level': breadcrumb.level!.name,
+        if (breadcrumb.type != null) 'type': breadcrumb.type,
+      };
+      _binding.addBreadcrumb(jsBreadcrumb);
 
-    final replayBreadcrumb = _replayBreadcrumb(jsBreadcrumb);
-    if (replayBreadcrumb != null) {
-      _binding.addReplayBreadcrumb(replayBreadcrumb);
-    }
+      final replayBreadcrumb = _replayBreadcrumb(jsBreadcrumb);
+      if (replayBreadcrumb != null) {
+        _binding.addReplayBreadcrumb(replayBreadcrumb);
+      }
+    });
   }
 
   @override
@@ -168,7 +170,9 @@ class SentryWeb with SentryNativeSafeInvoker implements SentryNativeBinding {
 
   @override
   FutureOr<void> clearBreadcrumbs() {
-    _binding.clearBreadcrumbs();
+    tryCatchSync('clearBreadcrumbs', () {
+      _binding.clearBreadcrumbs();
+    });
   }
 
   @override
@@ -242,17 +246,23 @@ class SentryWeb with SentryNativeSafeInvoker implements SentryNativeBinding {
 
   @override
   FutureOr<void> removeContexts(String key) {
-    _binding.removeContext(key);
+    tryCatchSync('removeContexts', () {
+      _binding.removeContext(key);
+    });
   }
 
   @override
   FutureOr<void> removeExtra(String key) {
-    _binding.removeExtra(key);
+    tryCatchSync('removeExtra', () {
+      _binding.removeExtra(key);
+    });
   }
 
   @override
   FutureOr<void> removeTag(String key) {
-    _binding.removeTag(key);
+    tryCatchSync('removeTag', () {
+      _binding.removeTag(key);
+    });
   }
 
   @override
@@ -267,12 +277,16 @@ class SentryWeb with SentryNativeSafeInvoker implements SentryNativeBinding {
 
   @override
   FutureOr<void> setContexts(String key, value) {
-    _binding.setContext(key, normalize(value));
+    tryCatchSync('setContexts', () {
+      _binding.setContext(key, normalize(value));
+    });
   }
 
   @override
   FutureOr<void> setExtra(String key, value) {
-    _binding.setExtra(key, normalize(value));
+    tryCatchSync('setExtra', () {
+      _binding.setExtra(key, normalize(value));
+    });
   }
 
   @override
@@ -282,12 +296,16 @@ class SentryWeb with SentryNativeSafeInvoker implements SentryNativeBinding {
 
   @override
   FutureOr<void> setTag(String key, String value) {
-    _binding.setTag(key, value);
+    tryCatchSync('setTag', () {
+      _binding.setTag(key, value);
+    });
   }
 
   @override
   FutureOr<void> setUser(SentryUser? user) {
-    _binding.setUser(user == null ? null : normalizeMap(user.toJson()));
+    tryCatchSync('setUser', () {
+      _binding.setUser(user == null ? null : normalizeMap(user.toJson()));
+    });
   }
 
   @override
